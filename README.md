@@ -209,7 +209,7 @@ The intended control strategy is Bayesian and information-driven. Machine learni
 ---
 
 
-## Power Consumption & Optimization for Indoor IoT
+## Power Consumption & Optimisation for Indoor IoT
 
 For a strictly battery-free or supercapacitor-backed indoor IoT node harvesting from ambient indoor light (such as Epishine OPV), small thermal gradients (TEG), vibration, or intermittent micro-flow/water turbines, current consumption on the prototype remains relatively high. A standby baseline around **~712 µA** (~2.35 mW at 3.3 V) and an active burst draw of roughly **~0.75–0.80 C** per ~14.5 s sweep and XBee transmission cycle mean that indoor harvested energy can easily be consumed by continuous leakage or frequent full gas sweeps before meaningful charge accumulates.
 
