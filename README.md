@@ -40,7 +40,7 @@ The energy-harvesting system therefore has two roles:
 
 Energy availability is not assumed to be a direct measurement of human occupancy. It is interpreted alongside other observations and known environmental influences. Because active sensing and radio transmission require non-trivial charge per burst (for example, ~0.75–0.80 C per ~14.5 s sweep + XBee payload cycle, alongside a ~712 µA sleep baseline on the current prototype), supercapacitor/battery sizing and energy gating must account for both active burst charge and standby/leakage draw.
 
-![Hardware setup photograph placeholder](setup_photo.jpg)
+![Hardware setup photograph placeholder](Wake_on_Energy/setup_photo.jpg)
 _Caption: `setup_photo.jpg` — Placeholder for hardware setup photograph (ATmega4808 v388 node, BME688 sensor, XBee S2C, RC-WuTRX-915 wake module, energy harvester such as Epishine OPV or miniature water turbine, and supercapacitor/battery storage stage)._
 
 ### 2. Ultra-low-power operation and on-demand wake-up
@@ -60,13 +60,13 @@ When a valid wake-up request is received, and sufficient energy is available, th
 
 Nodes do not routinely transmit data or participate in continuous polling, significantly reducing unnecessary communication overhead.
 
-![ATmega4808 and XBee S2C schematic](ATMega4808_XBeeS2C_Schematic.png)
+![ATmega4808 and XBee S2C schematic](Wake_on_Energy/ATMega4808_XBeeS2C_Schematic.png)
 _Caption: `ATMega4808_XBeeS2C_Schematic.png` — ATmega4808 (3.3 V) node connections including `Serial2` (`PF0`/`PF1`), `PD0` XBee Pin Sleep (`SM = 1`) control, I2C (`PA2`/`PA3`) to the BME688, status/wake I/O (`PC2`/`PC3`), and ADC/sensor inputs for battery/supercapacitor voltage and auxiliary sensors._
 
-![Wake-up module schematic](Wakeup_Module_Schematic.png)
+![Wake-up module schematic](Wake_on_Energy/Wakeup_Module_Schematic.png)
 _Caption: `Wakeup_Module_Schematic.png` — Wake-up receiver and coordinator trigger hardware interface (`PC2` wake input on the ATmega4808 and ULP wake-up signal path)._
 
-![Power profiler and system operation recording](Recording2026-12-09103742-ezgif.com-speed.gif)
+![Power profiler and system operation recording](Wake_on_Energy/Recording2026-12-09103742-ezgif.com-speed.gif)
 _Caption: `Recording2026-12-09103742-ezgif.com-speed.gif` — Recorded capture illustrating wake-up, active sweep/transmission bursts, and low-power sleep transitions._
 
 ### 3. Energy as an implicit sensing channel
