@@ -40,16 +40,6 @@ The energy-harvesting system therefore has two roles:
 
 Energy availability is not assumed to be a direct measurement of human occupancy. It is interpreted alongside other observations and known environmental influences. Because active sensing and radio transmission require non-trivial charge per burst (for example, ~0.75–0.80 C per ~14.5 s sweep + XBee payload cycle, alongside a ~712 µA sleep baseline on the current prototype), supercapacitor/battery sizing and energy gating must account for both active burst charge and standby/leakage draw.
 
-![Hardware setup photograph placeholder](Wake_on_Energy/setup_photo.jpg)
-_Caption: `setup_photo.jpg` — Placeholder for hardware setup photograph (ATmega4808 v388 node, BME688 sensor, XBee S2C, RC-WuTRX-915 wake module, energy harvester such as Epishine OPV or miniature water turbine, and supercapacitor/battery storage stage)._
-
-
-
-
-<img src="Wake_on_Energy/setup_photo.jpg" alt="Hardware setup photograph" width="600" />
-
-_Caption: `Wake_on_Energy/setup_photo.jpg` — Hardware setup photograph (ATmega4808 v388 node, BME688 sensor, XBee S2C, RC-WuTRX-915 wake module, energy harvester such as Epishine OPV or miniature water turbine, and supercapacitor/battery storage stage)._
-
 
 <img src="Wake_on_Energy/setup_photo.jpg" alt="Hardware setup photograph" width="600" />
 
