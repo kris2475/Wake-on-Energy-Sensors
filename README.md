@@ -208,6 +208,25 @@ The intended control strategy is Bayesian and information-driven. Machine learni
 
 ---
 
+
+## Power Consumption & Optimization for Indoor IoT
+
+For a strictly battery-free or supercapacitor-backed indoor IoT node harvesting from ambient indoor light (such as Epishine OPV), small thermal gradients (TEG), vibration, or intermittent micro-flow/water turbines, current consumption on the prototype remains relatively high. A standby baseline around **~712 µA** (~2.35 mW at 3.3 V) and an active burst draw of roughly **~0.75–0.80 C** per ~14.5 s sweep and XBee transmission cycle mean that indoor harvested energy can easily be consumed by continuous leakage or frequent full gas sweeps before meaningful charge accumulates.
+
+### Key Trade-Offs and Risks
+
+- **Standby leakage vs. indoor harvest rates:** Indoor light levels and intermittent harvesters often deliver microwatts to low milliwatts, so a ~712 µA sleep floor limits dark hold-up time and can prevent net charge accumulation in low-activity micro-zones.
+- **Full 10-step gas sweep energy cost:** Running the BME688 across a 10-step heater profile over a 14,500 ms window accounts for substantial burst charge, increasing the risk of capacitor sag or brownout during low-energy periods.
+- **Unconditional high-energy bursts:** Triggering full gas profiling on every wake—or holding indicator LEDs and peripherals active during the entire sweep—can deplete stored energy faster than necessary when simpler telemetry would suffice.
+
+### Potential Improvements
+
+- **Isolate and reduce sleep current:** Audit the ~712 µA sleep draw across the ATmega4808 (`SLEEP_MODE_PWR_DOWN`), XBee S2C (`SM = 1` via `PD0`), BME688 (`BME68X_SLEEP_MODE`), RC-WuTRX-915 wake path, I2C pull-ups/level shifters, and regulator quiescent currents to push standby draw toward the low microamp range.
+- **Support lighter/selective measurement modes:** Allow interrogations to distinguish between lightweight telemetry (such as temperature, humidity, pressure, `VCAP`, and auxiliary sensor readings) and full 10-step (`G0`–`G9`) gas heater sweeps so energy is spent where expected information gain is highest.
+- **Gate high-energy tasks on stored energy:** Use `VCAP` / supercapacitor voltage monitoring or hardware voltage supervision to defer or adapt heavy sweeps when stored charge is near dropout, and minimise active duty cycles on indicators (`PC3`) and radio hold windows (`POST_TX_HOLD_MS`).
+
+---
+
 ## Conceptual Workflow
 
 The network operates through a combination of energy harvesting, node availability, selective wake-up and hub-side information processing.
