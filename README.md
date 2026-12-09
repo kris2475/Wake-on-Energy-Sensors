@@ -43,7 +43,7 @@ Energy availability is not assumed to be a direct measurement of human occupancy
 
 <img src="setup_photo.jpg" alt="Hardware setup photograph" width="600" />
 
-_`Wake_on_Energy/setup_photo.jpg` — Hardware setup photograph (ATmega4808 v388 node, BME688 sensor, XBee S2C, RC-WuTRX-915 wake module, energy harvester such as Epishine OPV or miniature water turbine, and supercapacitor/battery storage stage)._
+`Wake_on_Energy/setup_photo.jpg` — Hardware setup photograph (ATmega4808 v388 node, BME688 sensor, XBee S2C, RC-WuTRX-915 wake module, energy harvester such as Epishine OPV or miniature water turbine, and supercapacitor/battery storage stage).
 
 
 
