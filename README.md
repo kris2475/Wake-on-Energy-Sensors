@@ -51,6 +51,11 @@ _Caption: `setup_photo.jpg` — Placeholder for hardware setup photograph (ATmeg
 _Caption: `Wake_on_Energy/setup_photo.jpg` — Hardware setup photograph (ATmega4808 v388 node, BME688 sensor, XBee S2C, RC-WuTRX-915 wake module, energy harvester such as Epishine OPV or miniature water turbine, and supercapacitor/battery storage stage)._
 
 
+<img src="Wake_on_Energy/setup_photo.jpg" alt="Hardware setup photograph" width="600" />
+
+_Caption: `Wake_on_Energy/setup_photo.jpg` — Hardware setup photograph (ATmega4808 v388 node, BME688 sensor, XBee S2C, RC-WuTRX-915 wake module, energy harvester such as Epishine OPV or miniature water turbine, and supercapacitor/battery storage stage)._
+
+
 
 
 ### 2. Ultra-low-power operation and on-demand wake-up
