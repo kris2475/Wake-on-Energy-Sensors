@@ -214,26 +214,24 @@ The intended control strategy is Bayesian and information-driven. Machine learni
 
 ## Power Consumption & Optimisation for Indoor IoT
 
-For a strictly battery-free or supercapacitor-backed indoor IoT node harvesting from ambient indoor light (such as Epishine OPV), small thermal gradients (TEG), vibration, or intermittent micro-flow/water turbines, current consumption on the prototype remains relatively high. A standby baseline around **~712 µA** (~2.35 mW at 3.3 V) and an active burst draw of roughly **~0.75–0.80 C** per ~14.5 s sweep and XBee transmission cycle mean that indoor harvested energy can easily be consumed by continuous leakage or frequent full gas sweeps before meaningful charge accumulates.
+For a strictly battery-free or supercapacitor-backed indoor IoT node harvesting from ambient indoor light (such as Epishine OPV), small thermal gradients (TEG), vibration, or intermittent micro-flow/water turbines, current consumption on the prototype remains relatively high. While the initial prototype exhibited a standby baseline around **~712 µA** (~2.35 mW at 3.3 V), disconnecting the BME688 reduced sleep current to roughly **~91.7 µA** (~91 µA, or ~0.30 mW at 3.3 V). Combined with an active burst draw of roughly **~0.75–0.80 C** per ~14.5 s sweep and XBee transmission cycle, indoor harvested energy can still be consumed by remaining standby leakage or frequent full gas sweeps before meaningful charge accumulates.
 
 ### Key Trade-Offs and Risks
 
-- **Standby leakage vs. indoor harvest rates:** Indoor light levels and intermittent harvesters often deliver microwatts to low milliwatts, so a ~712 µA sleep floor limits dark hold-up time and can prevent net charge accumulation in low-activity micro-zones.
+- **Standby leakage vs. indoor harvest rates:** Indoor light levels and intermittent harvesters often deliver microwatts to low milliwatts, so even after dropping from ~712 µA to ~91 µA with the BME688 disconnected, ongoing standby draw still limits dark hold-up time and can prevent net charge accumulation in low-activity micro-zones.
 - **Full 10-step gas sweep energy cost:** Running the BME688 across a 10-step heater profile over a 14,500 ms window accounts for substantial burst charge, increasing the risk of capacitor sag or brownout during low-energy periods.
 - **Unconditional high-energy bursts:** Triggering full gas profiling on every wake—or holding indicator LEDs and peripherals active during the entire sweep—can deplete stored energy faster than necessary when simpler telemetry would suffice.
 
 ### Potential Improvements
 
-- **Isolate and reduce sleep current:** Audit the ~712 µA sleep draw across the ATmega4808 (`SLEEP_MODE_PWR_DOWN`), XBee S2C (`SM = 1` via `PD0`), BME688 (`BME68X_SLEEP_MODE` and breakout board circuitry such as onboard regulators or level shifters/pull-ups), RC-WuTRX-915 wake path, and I2C lines (`PA2`/`PA3`) to push standby draw toward the low microamp range.
-- **Power-gate high-drain peripherals:** Where breakout boards draw quiescent or leakage current in standby, consider switching power via a low-leakage load switch or MOSFET (tri-stating I2C lines before power-down) rather than leaving auxiliary circuitry continuously connected to the 3.3 V rail.
+- **Isolate and reduce remaining sleep current:** With the BME688 confirmed as the primary contributor (~620+ µA reduction when disconnected, leaving ~91.7 µA), audit the remaining standby draw across the ATmega4808 (`SLEEP_MODE_PWR_DOWN`), XBee S2C (`SM = 1` via `PD0`), RC-WuTRX-915 wake path, I2C lines (`PA2`/`PA3`), and any voltage dividers or regulator quiescent paths to push standby draw even lower.
+- **Power-gate high-drain peripherals:** Where breakout boards draw quiescent or leakage current in standby (as demonstrated by the BME688), switch power via a low-leakage load switch or MOSFET—and tri-state I2C lines before power-down—rather than leaving auxiliary circuitry continuously connected to the 3.3 V rail.
 - **Support lighter/selective measurement modes:** Allow interrogations to distinguish between lightweight telemetry (such as temperature, humidity, pressure, `VCAP`, and auxiliary sensor readings) and full 10-step (`G0`–`G9`) gas heater sweeps so energy is spent where expected information gain is highest.
-
-![Disconnected_BME688](Wake_on_Energy/BME688_disconnected.png)
-
-Figure 5. Sleep mode current consumption is reduced to ~ 91 microamps when BME688 is disconnected.
-
-  
 - **Gate high-energy tasks on stored energy:** Use `VCAP` / supercapacitor voltage monitoring or hardware voltage supervision to defer or adapt heavy sweeps when stored charge is near dropout, and minimise active duty cycles on indicators (`PC3`) and radio hold windows (`POST_TX_HOLD_MS`).
+
+<img src="Wake_on_Energy/BME688_disconnected.png" alt="Disconnected_BME688" width="550" />
+
+_Figure 5. Sleep mode current consumption drops to ~91 µA (91.71 µA average over a 751.6 ms window) when the BME688 is disconnected._
 
 ---
 
