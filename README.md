@@ -227,6 +227,12 @@ For a strictly battery-free or supercapacitor-backed indoor IoT node harvesting 
 - **Isolate and reduce sleep current:** Audit the ~712 µA sleep draw across the ATmega4808 (`SLEEP_MODE_PWR_DOWN`), XBee S2C (`SM = 1` via `PD0`), BME688 (`BME68X_SLEEP_MODE` and breakout board circuitry such as onboard regulators or level shifters/pull-ups), RC-WuTRX-915 wake path, and I2C lines (`PA2`/`PA3`) to push standby draw toward the low microamp range.
 - **Power-gate high-drain peripherals:** Where breakout boards draw quiescent or leakage current in standby, consider switching power via a low-leakage load switch or MOSFET (tri-stating I2C lines before power-down) rather than leaving auxiliary circuitry continuously connected to the 3.3 V rail.
 - **Support lighter/selective measurement modes:** Allow interrogations to distinguish between lightweight telemetry (such as temperature, humidity, pressure, `VCAP`, and auxiliary sensor readings) and full 10-step (`G0`–`G9`) gas heater sweeps so energy is spent where expected information gain is highest.
+
+![Disconnected_BME688](Wake_on_Energy/BME688_disconnected.png)
+
+Figure 5. Sleep mode current consumption is reduced to ~ 91 microamps when BME688 is disconnected.
+
+  
 - **Gate high-energy tasks on stored energy:** Use `VCAP` / supercapacitor voltage monitoring or hardware voltage supervision to defer or adapt heavy sweeps when stored charge is near dropout, and minimise active duty cycles on indicators (`PC3`) and radio hold windows (`POST_TX_HOLD_MS`).
 
 ---
