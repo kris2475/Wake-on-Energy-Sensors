@@ -38,7 +38,7 @@ The energy-harvesting system therefore has two roles:
 1. Supplying the energy required for node operation.
 2. Providing an additional, low-resolution information channel about local physical activity and environmental conditions.
 
-Energy availability is not assumed to be a direct measurement of human occupancy. It is interpreted alongside other observations and known environmental influences. Because active sensing and radio transmission require non-trivial charge per burst (for example, ~0.75–0.80 C per ~14.5 s sweep + XBee payload cycle, alongside a ~712 µA sleep baseline on the current prototype), supercapacitor/battery sizing and energy gating must account for both active burst charge and standby/leakage draw.
+Energy availability is not assumed to be a direct measurement of human occupancy. It is interpreted alongside other observations and known environmental influences. Because active sensing and radio transmission require non-trivial charge per burst (for example, ~0.75–0.80 C per ~14.5 s sweep + XBee payload cycle, alongside a ~712 µA sleep baseline on the current prototype), supercapacitor/battery sizing and energy gating must account for both active burst charge and standby/leakage draw. See section Power Consumption & Optimisation for Indoor IoT.
 
 
 <img src="setup_photo.jpg" alt="Hardware setup photograph" width="600" />
