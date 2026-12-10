@@ -73,7 +73,7 @@ Figure 2. ATmega4808 (3.3 V) node connections including `Serial2` (`PF0`/`PF1`),
 
 Figure 3. Wake-up receiver and coordinator trigger hardware interface (`PC2` wake input on the ATmega4808 and ULP wake-up signal path).
 
-![Power profiler and system operation recording](Wake_on_Energy/Recording2026-12-09103742-ezgif.com-speed.gif)
+![Power profiler and system operation recording](Wake_on_Energy/Recording2026-12-10081837-ezgif.com-optimize.gif)
 
 Figure 4. Recorded capture illustrating wake-up, active sweep/transmission bursts, and low-power sleep transitions.
 
