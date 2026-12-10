@@ -43,7 +43,7 @@ Energy availability is not assumed to be a direct measurement of human occupancy
 
 <img src="setup_photo.jpg" alt="Hardware setup photograph" width="600" />
 
-Figure 1. Hardware setup photograph. The slave node (ATmega4808, BME688 sensor, XBee S2C, RC-WuTRX-915 wake module) is inside black enclosure. Energy harvesting (not shown) can be from Epishine OPV, miniature water turbine, TEG, etc, with and supercapacitor/battery storage stage). The ESP32 serves as the master hub. 
+Figure 1. Hardware setup photograph. The slave node (ATmega4808, BME688 sensor, XBee S2C, RC-WuTRX-915 wake module) is inside black enclosure. Energy harvesting (not shown) can be from Epishine OPV, miniature water turbine, TEG, etc, with supercapacitor/battery storage stage). The ESP32 serves as the master hub. 
 
 
 
