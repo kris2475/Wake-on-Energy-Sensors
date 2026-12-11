@@ -77,6 +77,11 @@ Figure 3. Wake-up receiver and coordinator trigger hardware interface (`PC2` wak
 
 Figure 4. Recorded capture illustrating wake-up, active sweep/transmission bursts, and low-power sleep transitions.
 
+
+![Wake-up module schematic](Wake_on_Energy/snapshot.png)
+
+Figure 5. Power Profiler Kit II trace.
+
 ### 3. Energy as an implicit sensing channel
 
 A node's energy state, battery or supercapacitor voltage, and response behaviour provide information independently of its conventional sensor measurements.
@@ -231,7 +236,7 @@ For a strictly battery-free or supercapacitor-backed indoor IoT node harvesting 
 
 <img src="Wake_on_Energy/BME688_disconnected.png" alt="Disconnected_BME688" width="550" />
 
-_Figure 5. Sleep mode current consumption drops to ~91 µA (91.71 µA average over a 751.6 ms window) when the BME688 is disconnected._
+_Figure 6. Sleep mode current consumption drops to ~91 µA (91.71 µA average over a 751.6 ms window) when the BME688 is disconnected._
 
 ---
 
