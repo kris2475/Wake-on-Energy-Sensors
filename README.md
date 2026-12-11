@@ -77,9 +77,7 @@ Figure 3. Wake-up receiver and coordinator trigger hardware interface (`PC2` wak
 
 Figure 4. Recorded capture illustrating wake-up, active sweep/transmission bursts, and low-power sleep transitions.
 
-
-![Wake-up module schematic](Wake_on_Energy/snapshot.png)
-
+<img src="Wake_on_Energy/snapshot.png" alt="Power Profiler Kit II trace" width="550" />
 Figure 5. Power Profiler Kit II trace.
 
 ### 3. Energy as an implicit sensing channel
